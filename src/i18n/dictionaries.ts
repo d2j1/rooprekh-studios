@@ -1,0 +1,148 @@
+import type { Locale } from './config'
+
+const en = {
+  navShop: 'Shop', navArtist: 'The artist', navWork: 'Work', navMaking: 'The making', navCommission: 'Commission a piece', cart: 'Cart',
+  eyebrow: 'Sculpted by hand · Printed in 3D', h1a: 'Every piece ', h1em: 'begins', h1b: " in the artist's hands.",
+  heroP: 'Gods and goddesses for your home mandir. Portraits of the people you admire. Small keepsakes carrying your name. Each one sculpted digitally, line by line, then printed and finished by hand.',
+  btnShop: 'Shop ready pieces', btnCommission: 'Commission your own', trust1: 'Pay by UPI or card', trust2: 'Ships across India', trust3: 'Packed with care',
+  shopEyebrow: 'The shop', shopA: 'Ready to ', shopEm: 'take home', shopP: 'Finished pieces from the studio, ready to ship in 2–3 days. Want something only you will have? Commission it.',
+  ready: 'Ready to ship', madeIn: 'Made in {n} days', add: 'Add to cart', personalise: 'Personalise & add', added: 'Added to your cart', checkout: 'Checkout', soldOut: 'Sold out',
+  bulkH: 'Ordering for your company?', bulkP: 'Logo keychains, awards and Diwali gifts. Bulk pricing from 50 pieces.', bulkBtn: 'Get a bulk quote',
+  artistEyebrow: 'Meet the artist', hello: "Hello, I'm ", helloEnd: '.',
+  story: "For as long as I can remember, I've loved design. I started with digital paintings, then taught myself to sculpt in 3D, and went on to work at a game studio as a layout and character designer, giving faces, poses and personality to characters that lived on a screen. Now I bring them off the screen and into your hands: every idol, portrait and keepsake here is a character I've shaped with the same care.",
+  craft: 'A printer does the patient part. The soul of the piece comes from the hands.',
+  studioA: 'From the ', studioEm: 'studio', studioB: '', showing: 'Showing',
+  filters: ['All', 'Deities', 'Portraits', 'Keepsakes', 'For companies'],
+  makingA: 'The ', makingEm: 'making', makingB: ' of a piece',
+  makingP: 'A printer does the patient part. The rest, the shaping, the expression, the colour, comes from the artist.',
+  steps: [
+    ['Your idea', 'You share a photo, a memory or a sketch, and what the piece means to you.'],
+    ['Sculpted in 3D', 'I sculpt it digitally, the face, the hands, the folds of cloth, and send you a preview.'],
+    ['Printed layer by layer', 'Once you approve, it is printed in fine layers, slowly, over hours or days.'],
+    ['Finished by hand', 'Sanded, primed and painted by hand, then packed with care and sent to you.'],
+  ],
+  makeA: 'What I ', makeEm: 'make', makeB: '', fromPrice: 'From',
+  cats: [
+    ['Idols & murtis', 'Ganesha, Hanuman, Krishna, Durga, Buddha and more, for home mandirs, festivals and gifting. Plain, painted or gold.', 'Shop idols'],
+    ['Portraits', 'Leaders, family elders, couples, a loved one remembered. Sculpted from photos with real likeness.', 'Commission a portrait'],
+    ['Keepsakes', 'Keychains with a name, a face or a symbol. Small, personal, made in sets for weddings and events.', 'Shop keepsakes'],
+    ['For companies', 'Your logo as a keepsake, awards for your team, gifts for clients. Made with the same care, in any number.', 'Get a bulk quote'],
+  ],
+  kindA: 'Kind ', kindEm: 'words',
+  comA: 'Commission ', comEm: 'a piece', comP: "Tell me who or what you'd like made. Send a photo if you have one. I'll reply with a first sketch of the design and a price within 24 hours.",
+  visits: 'Studio visits by appointment', thanks: 'Thank you.', thanksP: "Your idea has reached the studio. You'll hear back on WhatsApp soon.",
+  fName: 'Your name', fNamePh: 'Full name', fWhat: 'What would you like?', fSize: 'Size', fTell: 'Tell me about it',
+  fTellPh: "E.g. a Hanuman idol for my father's mandir, in gold, before Diwali", fPhoto: 'A photo or sketch (optional)', fSend: 'Send to the studio', fSending: 'Sending…',
+  fError: 'Something went wrong. Please try again, or message us on WhatsApp.',
+  whatOpts: ['An idol for my mandir', 'A portrait of a person', 'Keychains or small keepsakes', 'Gifts for my company', 'Something else'],
+  sizeOpts: ['Palm-sized (up to 4 in)', 'Shelf (4–8 in)', 'Statement (8–12 in)', 'Grand (12 in +)'],
+  footerMade: 'Made by hand in {city}, India',
+  backToShop: '← Back to the shop', details: 'Details', size: 'Size', finish: 'Finish', related: 'You may also like',
+  cartTitle: 'Your cart', cartEmpty: 'Your cart is empty.', remove: 'Remove', total: 'Total', checkoutSoon: 'Online checkout with UPI is coming soon. For now, send your cart to us on WhatsApp and we will confirm the order.', sendWhatsApp: 'Order on WhatsApp',
+  shopAll: 'All pieces', home: 'Home',
+}
+
+type Dict = typeof en
+
+const hi: Dict = {
+  navShop: 'खरीदें', navArtist: 'कलाकार', navWork: 'काम', navMaking: 'कैसे बनता है', navCommission: 'अपना पीस बनवाएँ', cart: 'कार्ट',
+  eyebrow: 'हाथों से गढ़ा · 3D में प्रिंट', h1a: 'हर कृति ', h1em: 'शुरू होती है', h1b: ' कलाकार के हाथों से।',
+  heroP: 'आपके घर के मंदिर के लिए देवी-देवता। जिनका आप सम्मान करते हैं, उनकी प्रतिमाएँ। आपके नाम वाली छोटी यादगार चीज़ें। हर एक डिजिटल रूप से बारीकी से गढ़ी गई, फिर प्रिंट करके हाथ से सँवारी गई।',
+  btnShop: 'तैयार पीस खरीदें', btnCommission: 'अपना ख़ुद का बनवाएँ', trust1: 'UPI या कार्ड से भुगतान', trust2: 'पूरे भारत में डिलीवरी', trust3: 'सावधानी से पैकिंग',
+  shopEyebrow: 'दुकान', shopA: 'घर ले जाने को ', shopEm: 'तैयार', shopP: 'स्टूडियो के तैयार पीस, 2–3 दिन में भेजने को तैयार। कुछ ऐसा चाहिए जो सिर्फ़ आपके पास हो? उसे बनवाइए।',
+  ready: 'भेजने को तैयार', madeIn: '{n} दिन में तैयार', add: 'कार्ट में डालें', personalise: 'नाम लिखवाकर डालें', added: 'कार्ट में जुड़ गया', checkout: 'ऑर्डर पूरा करें', soldOut: 'स्टॉक ख़त्म',
+  bulkH: 'अपनी कंपनी के लिए ऑर्डर?', bulkP: 'लोगो कीचेन, अवॉर्ड और दिवाली उपहार। 50 पीस से थोक दाम।', bulkBtn: 'थोक दाम पूछें',
+  artistEyebrow: 'कलाकार से मिलिए', hello: 'नमस्ते, मैं हूँ ', helloEnd: '।',
+  story: 'जब से याद है, मुझे डिज़ाइन से प्यार रहा है। मैंने डिजिटल पेंटिंग से शुरुआत की, फिर ख़ुद 3D में मूर्तियाँ गढ़ना सीखा, और एक गेम स्टूडियो में लेआउट और कैरेक्टर डिज़ाइनर के रूप में काम किया, जहाँ मैंने स्क्रीन के किरदारों को चेहरे, मुद्राएँ और व्यक्तित्व दिए। अब मैं उन्हें स्क्रीन से निकालकर आपके हाथों में लाता हूँ: यहाँ की हर मूर्ति, प्रतिमा और यादगार चीज़ एक किरदार है, जिसे मैंने उसी लगन से गढ़ा है।',
+  craft: 'धैर्य वाला काम प्रिंटर करता है। कृति की आत्मा हाथों से आती है।',
+  studioA: '', studioEm: 'स्टूडियो', studioB: ' से', showing: 'दिखा रहे हैं',
+  filters: ['सभी', 'देवी-देवता', 'प्रतिमाएँ', 'यादगार', 'कंपनियों के लिए'],
+  makingA: 'एक कृति ', makingEm: 'कैसे बनती', makingB: ' है',
+  makingP: 'धैर्य वाला काम प्रिंटर करता है। बाकी सब, आकार, भाव, रंग, कलाकार से आता है।',
+  steps: [
+    ['आपका विचार', 'आप एक फ़ोटो, एक याद या एक स्केच भेजते हैं, और बताते हैं कि यह पीस आपके लिए क्या मायने रखता है।'],
+    ['3D में गढ़ाई', 'मैं इसे डिजिटल रूप से गढ़ता हूँ, चेहरा, हाथ, कपड़ों की सिलवटें, और आपको झलक भेजता हूँ।'],
+    ['परत-दर-परत प्रिंट', 'आपकी मंज़ूरी के बाद इसे बारीक परतों में, धीरे-धीरे, घंटों या दिनों तक प्रिंट किया जाता है।'],
+    ['हाथ से फ़िनिश', 'हाथ से घिसकर, प्राइमर लगाकर और रंगकर, ध्यान से पैक करके आपको भेजा जाता है।'],
+  ],
+  makeA: 'मैं ', makeEm: 'क्या बनाता', makeB: ' हूँ', fromPrice: 'शुरुआत',
+  cats: [
+    ['मूर्तियाँ', 'गणेश, हनुमान, कृष्ण, दुर्गा, बुद्ध और भी, घर के मंदिर, त्योहारों और उपहार के लिए। सादी, रंगी हुई या सुनहरी।', 'मूर्तियाँ देखें'],
+    ['प्रतिमाएँ', 'नेता, घर के बड़े, जोड़े, कोई प्रिय जिसे आप याद करते हैं। फ़ोटो से हूबहू गढ़ी गई।', 'प्रतिमा बनवाएँ'],
+    ['यादगार', 'नाम, चेहरे या किसी चिह्न वाली कीचेन। छोटी, निजी, शादियों और समारोहों के लिए सेट में।', 'यादगार देखें'],
+    ['कंपनियों के लिए', 'आपका लोगो एक यादगार के रूप में, टीम के लिए अवॉर्ड, ग्राहकों के लिए उपहार। उसी लगन से, किसी भी संख्या में।', 'थोक दाम पूछें'],
+  ],
+  kindA: 'प्यार भरे ', kindEm: 'शब्द',
+  comA: 'अपना पीस ', comEm: 'बनवाएँ', comP: 'बताइए आप किसका या क्या बनवाना चाहते हैं। फ़ोटो हो तो भेजिए। मैं 24 घंटे में डिज़ाइन का पहला स्केच और दाम भेजूँगा।',
+  visits: 'स्टूडियो विज़िट अपॉइंटमेंट से', thanks: 'धन्यवाद।', thanksP: 'आपका विचार स्टूडियो तक पहुँच गया है। जल्द ही WhatsApp पर जवाब मिलेगा।',
+  fName: 'आपका नाम', fNamePh: 'पूरा नाम', fWhat: 'आप क्या चाहते हैं?', fSize: 'साइज़', fTell: 'इसके बारे में बताइए',
+  fTellPh: 'जैसे, पिताजी के मंदिर के लिए सुनहरी हनुमान मूर्ति, दिवाली से पहले', fPhoto: 'फ़ोटो या स्केच (वैकल्पिक)', fSend: 'स्टूडियो को भेजें', fSending: 'भेज रहे हैं…',
+  fError: 'कुछ गड़बड़ हुई। कृपया फिर से कोशिश करें, या WhatsApp पर संदेश भेजें।',
+  whatOpts: ['मेरे मंदिर के लिए मूर्ति', 'किसी व्यक्ति की प्रतिमा', 'कीचेन या छोटी यादगार', 'मेरी कंपनी के लिए उपहार', 'कुछ और'],
+  sizeOpts: ['हथेली जितना (4 इंच तक)', 'शेल्फ़ (4–8 इंच)', 'बड़ा (8–12 इंच)', 'भव्य (12 इंच से ज़्यादा)'],
+  footerMade: '{city}, भारत में हाथ से बना',
+  backToShop: '← दुकान पर वापस', details: 'विवरण', size: 'साइज़', finish: 'फ़िनिश', related: 'ये भी पसंद आ सकते हैं',
+  cartTitle: 'आपका कार्ट', cartEmpty: 'आपका कार्ट ख़ाली है।', remove: 'हटाएँ', total: 'कुल', checkoutSoon: 'UPI से ऑनलाइन भुगतान जल्द आ रहा है। अभी अपना कार्ट WhatsApp पर भेजें, हम ऑर्डर पक्का करेंगे।', sendWhatsApp: 'WhatsApp पर ऑर्डर करें',
+  shopAll: 'सभी पीस', home: 'होम',
+}
+
+const mr: Dict = {
+  navShop: 'खरेदी', navArtist: 'कलाकार', navWork: 'काम', navMaking: 'कसे घडते', navCommission: 'तुमचा पीस बनवा', cart: 'कार्ट',
+  eyebrow: 'हाताने घडवलेले · 3D मध्ये प्रिंट', h1a: 'प्रत्येक कलाकृती ', h1em: 'सुरू होते', h1b: ' कलाकाराच्या हातातून.',
+  heroP: 'तुमच्या देवघरासाठी देव-देवता. तुम्ही ज्यांचा आदर करता त्यांच्या प्रतिमा. तुमचे नाव असलेल्या छोट्या आठवणी. प्रत्येक कलाकृती डिजिटल पद्धतीने बारकाईने घडवली, मग प्रिंट करून हाताने सजवली.',
+  btnShop: 'तयार पीस खरेदी करा', btnCommission: 'स्वतःचा बनवून घ्या', trust1: 'UPI किंवा कार्डने पेमेंट', trust2: 'संपूर्ण भारतात डिलिव्हरी', trust3: 'काळजीपूर्वक पॅकिंग',
+  shopEyebrow: 'दुकान', shopA: 'घरी नेण्यासाठी ', shopEm: 'तयार', shopP: 'स्टुडिओतील तयार पीस, 2–3 दिवसांत पाठवायला तयार. फक्त तुमच्याकडे असेल असं काही हवंय? ते बनवून घ्या.',
+  ready: 'पाठवायला तयार', madeIn: '{n} दिवसांत तयार', add: 'कार्टमध्ये टाका', personalise: 'नाव टाकून जोडा', added: 'कार्टमध्ये जोडले', checkout: 'ऑर्डर पूर्ण करा', soldOut: 'स्टॉक संपला',
+  bulkH: 'तुमच्या कंपनीसाठी ऑर्डर?', bulkP: 'लोगो कीचेन, पुरस्कार आणि दिवाळी भेटवस्तू. 50 पीसपासून घाऊक दर.', bulkBtn: 'घाऊक दर विचारा',
+  artistEyebrow: 'कलाकाराला भेटा', hello: 'नमस्कार, मी ', helloEnd: '.',
+  story: 'आठवतंय तेव्हापासून मला डिझाइनची आवड आहे. मी डिजिटल पेंटिंगपासून सुरुवात केली, मग स्वतः 3D मध्ये शिल्प घडवायला शिकलो, आणि एका गेम स्टुडिओत लेआउट आणि कॅरेक्टर डिझायनर म्हणून काम केलं, जिथे स्क्रीनवरच्या पात्रांना चेहरे, मुद्रा आणि व्यक्तिमत्त्व दिलं. आता मी त्यांना स्क्रीनवरून तुमच्या हातात आणतो: इथली प्रत्येक मूर्ती, प्रतिमा आणि आठवण हे मी तितक्याच मनापासून घडवलेलं पात्र आहे.',
+  craft: 'संयमाचं काम प्रिंटर करतो. कलाकृतीचा आत्मा हातांतून येतो.',
+  studioA: '', studioEm: 'स्टुडिओ', studioB: 'मधून', showing: 'दाखवत आहोत',
+  filters: ['सर्व', 'देवता', 'प्रतिमा', 'आठवणी', 'कंपन्यांसाठी'],
+  makingA: 'एक कलाकृती ', makingEm: 'कशी घडते', makingB: '',
+  makingP: 'संयमाचं काम प्रिंटर करतो. बाकी सगळं, आकार, भाव, रंग, कलाकाराकडून येतं.',
+  steps: [
+    ['तुमची कल्पना', 'तुम्ही एक फोटो, एक आठवण किंवा स्केच पाठवता, आणि हा पीस तुमच्यासाठी काय आहे ते सांगता.'],
+    ['3D मध्ये घडवणी', 'मी ते डिजिटल पद्धतीने घडवतो, चेहरा, हात, वस्त्रांच्या घड्या, आणि तुम्हाला झलक पाठवतो.'],
+    ['थरा-थराने प्रिंट', 'तुम्ही मंजुरी दिल्यावर ते बारीक थरांमध्ये, हळूहळू, काही तास किंवा दिवस प्रिंट होतं.'],
+    ['हाताने फिनिशिंग', 'हाताने घासून, प्रायमर लावून आणि रंगवून, काळजीपूर्वक पॅक करून तुम्हाला पाठवलं जातं.'],
+  ],
+  makeA: 'मी ', makeEm: 'काय बनवतो', makeB: '', fromPrice: 'पासून',
+  cats: [
+    ['मूर्ती', 'गणपती, हनुमान, कृष्ण, दुर्गा, बुद्ध आणि इतर, देवघर, सण आणि भेटीसाठी. साध्या, रंगवलेल्या किंवा सोनेरी.', 'मूर्ती पाहा'],
+    ['प्रतिमा', 'नेते, घरातील ज्येष्ठ, जोडपी, एखादी प्रिय व्यक्ती. फोटोवरून हुबेहूब घडवलेल्या.', 'प्रतिमा बनवून घ्या'],
+    ['आठवणी', 'नाव, चेहरा किंवा चिन्ह असलेल्या कीचेन. छोट्या, वैयक्तिक, लग्न आणि समारंभांसाठी सेटमध्ये.', 'आठवणी पाहा'],
+    ['कंपन्यांसाठी', 'तुमचा लोगो आठवण म्हणून, टीमसाठी पुरस्कार, ग्राहकांसाठी भेटवस्तू. त्याच मनापासून, कितीही संख्येत.', 'घाऊक दर विचारा'],
+  ],
+  kindA: 'प्रेमाचे ', kindEm: 'शब्द',
+  comA: 'तुमचा पीस ', comEm: 'बनवून घ्या', comP: 'तुम्हाला कोणाचं किंवा काय बनवायचंय ते सांगा. फोटो असेल तर पाठवा. मी 24 तासांत डिझाइनचं पहिलं स्केच आणि किंमत पाठवेन.',
+  visits: 'स्टुडिओ भेट अपॉइंटमेंटने', thanks: 'धन्यवाद.', thanksP: 'तुमची कल्पना स्टुडिओपर्यंत पोहोचली. लवकरच WhatsApp वर उत्तर मिळेल.',
+  fName: 'तुमचे नाव', fNamePh: 'पूर्ण नाव', fWhat: 'तुम्हाला काय हवंय?', fSize: 'आकार', fTell: 'त्याबद्दल सांगा',
+  fTellPh: 'उदा. वडिलांच्या देवघरासाठी सोनेरी हनुमान मूर्ती, दिवाळीच्या आधी', fPhoto: 'फोटो किंवा स्केच (ऐच्छिक)', fSend: 'स्टुडिओला पाठवा', fSending: 'पाठवत आहोत…',
+  fError: 'काहीतरी चुकलं. कृपया पुन्हा प्रयत्न करा, किंवा WhatsApp वर संदेश पाठवा.',
+  whatOpts: ['माझ्या देवघरासाठी मूर्ती', 'एखाद्या व्यक्तीची प्रतिमा', 'कीचेन किंवा छोट्या आठवणी', 'माझ्या कंपनीसाठी भेटवस्तू', 'काहीतरी वेगळं'],
+  sizeOpts: ['तळहाताएवढा (4 इंचांपर्यंत)', 'शेल्फ (4–8 इंच)', 'मोठा (8–12 इंच)', 'भव्य (12 इंचांपेक्षा जास्त)'],
+  footerMade: '{city}, भारतात हाताने बनवलेले',
+  backToShop: '← दुकानात परत', details: 'तपशील', size: 'आकार', finish: 'फिनिश', related: 'हेही आवडेल',
+  cartTitle: 'तुमचं कार्ट', cartEmpty: 'तुमचं कार्ट रिकामं आहे.', remove: 'काढा', total: 'एकूण', checkoutSoon: 'UPI ने ऑनलाइन पेमेंट लवकरच येत आहे. सध्या तुमचं कार्ट WhatsApp वर पाठवा, आम्ही ऑर्डर निश्चित करू.', sendWhatsApp: 'WhatsApp वर ऑर्डर करा',
+  shopAll: 'सर्व पीस', home: 'होम',
+}
+
+const DICTS: Record<Locale, Dict> = { en, hi, mr }
+export const getDict = (l: Locale) => DICTS[l]
+export type { Dict }
+
+export const SEO: Record<Locale, { title: string; description: string }> = {
+  en: {
+    title: 'Hand-sculpted 3D printed idols, portraits & keepsakes',
+    description: 'Ganesha, Hanuman, Krishna and Durga idols, portrait busts from photos, name keychains and corporate gifts. Sculpted digitally by an artist, 3D printed and hand-finished in India. Ships across India.',
+  },
+  hi: {
+    title: 'हाथ से गढ़ी 3D प्रिंटेड मूर्तियाँ, प्रतिमाएँ और यादगार',
+    description: 'गणेश, हनुमान, कृष्ण और दुर्गा की मूर्तियाँ, फ़ोटो से प्रतिमा, नाम वाली कीचेन और कंपनी उपहार। कलाकार द्वारा डिजिटल रूप से गढ़ी, 3D प्रिंट और हाथ से फ़िनिश। पूरे भारत में डिलीवरी।',
+  },
+  mr: {
+    title: 'हाताने घडवलेल्या 3D प्रिंटेड मूर्ती, प्रतिमा आणि आठवणी',
+    description: 'गणपती, हनुमान, कृष्ण आणि दुर्गा मूर्ती, फोटोवरून प्रतिमा, नावाच्या कीचेन आणि कंपनी भेटवस्तू. कलाकाराने डिजिटल पद्धतीने घडवलेल्या, 3D प्रिंट आणि हाताने फिनिश. संपूर्ण भारतात डिलिव्हरी.',
+  },
+}
