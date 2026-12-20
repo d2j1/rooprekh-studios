@@ -30,11 +30,18 @@ On first visit to `/admin`, create the owner account.
 Every product, gallery piece and media alt text has an English, Hindi and Marathi version.
 Switch language in the admin with the locale selector at the top of the edit page.
 
-## Before going live
+## Deploying to Vercel
 
-- Switch `@payloadcms/db-sqlite` → `@payloadcms/db-postgres` in `src/payload.config.ts` (Neon / Supabase).
-- Move media uploads to cloud storage (`@payloadcms/storage-s3` for Cloudflare R2, or Cloudinary).
-- Set `NEXT_PUBLIC_SITE_URL` to the real domain, and a strong `PAYLOAD_SECRET`.
+Vercel has no permanent disk, so the database lives on **Turso** and photos on **Cloudflare R2**.
+
+1. Import the GitHub repo in Vercel. It runs `npm run vercel-build`, which applies database migrations and then builds.
+2. Set the environment variables from `.env.example` (Turso URL + token, R2 keys, `PAYLOAD_SECRET`, `NEXT_PUBLIC_SITE_URL`).
+3. After changing a collection, run `npm run migrate:create <name>` and commit the new file in `src/migrations/`.
+
+Commission photos are limited to 4 MB because Vercel rejects requests over 4.5 MB.
+
+## Still to do
+
 - Add Razorpay checkout (cart currently sends the order to WhatsApp).
 - Add an email adapter (Resend) and commission notifications.
 - Submit `/sitemap.xml` in Google Search Console.

@@ -8,8 +8,8 @@ const dirname = path.dirname(__filename)
 
 const nextConfig: NextConfig = {
   experimental: {
-    // Commission form accepts a reference photo up to 8 MB
-    serverActions: { bodySizeLimit: "10mb" },
+    // Commission form accepts a reference photo up to 4 MB (Vercel limit is 4.5 MB)
+    serverActions: { bodySizeLimit: "4.5mb" },
   },
   images: {
     localPatterns: [

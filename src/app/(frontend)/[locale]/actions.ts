@@ -5,7 +5,7 @@ import { payload } from '@/lib/data'
 
 const KINDS = ['idol', 'portrait', 'keepsake', 'corporate', 'other'] as const
 const SIZES = ['palm', 'shelf', 'statement', 'grand'] as const
-const MAX_FILE = 8 * 1024 * 1024
+const MAX_FILE = 4 * 1024 * 1024 // Vercel caps request bodies at 4.5 MB
 
 export type CommissionState = { ok: boolean; error?: string } | null
 

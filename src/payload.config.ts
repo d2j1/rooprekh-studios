@@ -1,4 +1,5 @@
 import { sqliteAdapter } from '@payloadcms/db-sqlite'
+import { s3Storage } from '@payloadcms/storage-s3'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import path from 'path'
 import { buildConfig } from 'payload'
@@ -27,10 +28,30 @@ export default buildConfig({
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },
-  // SQLite for local development. Swap for @payloadcms/db-postgres before going live.
+  // Local: a SQLite file. Production: Turso (libsql://… URL + DATABASE_AUTH_TOKEN).
   db: sqliteAdapter({
-    client: { url: process.env.DATABASE_URL || 'file:./rooprekha.db' },
+    client: {
+      url: process.env.DATABASE_URL || 'file:./rooprekha.db',
+      authToken: process.env.DATABASE_AUTH_TOKEN || undefined,
+    },
   }),
+  plugins: [
+    // Uploaded photos go to Cloudflare R2 when R2_BUCKET is set; otherwise to the local media/ folder.
+    s3Storage({
+      enabled: Boolean(process.env.R2_BUCKET),
+      collections: { media: true },
+      bucket: process.env.R2_BUCKET || '',
+      config: {
+        endpoint: process.env.R2_ENDPOINT,
+        region: 'auto',
+        forcePathStyle: true,
+        credentials: {
+          accessKeyId: process.env.R2_ACCESS_KEY_ID || '',
+          secretAccessKey: process.env.R2_SECRET_ACCESS_KEY || '',
+        },
+      },
+    }),
+  ],
   localization: {
     locales: [
       { code: 'en', label: 'English' },
