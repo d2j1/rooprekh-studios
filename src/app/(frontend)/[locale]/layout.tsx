@@ -59,6 +59,9 @@ export default async function LocaleLayout({ children, params }: { children: Rea
               <Link href={`/${locale}/shop`} className="strong">
                 {t.navShop}
               </Link>
+              <Link href={`/${locale}/filament`} className="strong">
+                {t.navFilament}
+              </Link>
               <Link href={`/${locale}#artist`} className="nav-more">
                 {t.navArtist}
               </Link>

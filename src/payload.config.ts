@@ -7,6 +7,7 @@ import sharp from 'sharp'
 import { fileURLToPath } from 'url'
 
 import { Commissions } from './collections/Commissions'
+import { Filaments } from './collections/Filaments'
 import { Gallery } from './collections/Gallery'
 import { Media } from './collections/Media'
 import { Products } from './collections/Products'
@@ -23,7 +24,7 @@ export default buildConfig({
     importMap: { baseDir: path.resolve(dirname) },
     meta: { titleSuffix: ' · Studio admin' },
   },
-  collections: [Products, Gallery, Commissions, Reviews, Media, Users],
+  collections: [Products, Filaments, Gallery, Commissions, Reviews, Media, Users],
   globals: [SiteSettings],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
