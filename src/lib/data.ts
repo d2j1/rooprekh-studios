@@ -27,6 +27,19 @@ export const getProduct = cache(async (locale: Locale, slug: string) => {
   return res.docs[0] ?? null
 })
 
+export const getFilaments = cache(async (locale: Locale, opts: { material?: string } = {}) => {
+  const p = await payload()
+  const where = opts.material ? { material: { equals: opts.material } } : {}
+  const res = await p.find({ collection: 'filaments', locale, depth: 1, limit: 200, sort: ['material', 'price'], where: where as never })
+  return res.docs
+})
+
+export const getFilament = cache(async (locale: Locale, slug: string) => {
+  const p = await payload()
+  const res = await p.find({ collection: 'filaments', locale, depth: 1, limit: 1, where: { slug: { equals: slug } } })
+  return res.docs[0] ?? null
+})
+
 export const getGallery = cache(async (locale: Locale) => {
   const p = await payload()
   return (await p.find({ collection: 'gallery', locale, depth: 1, limit: 60 })).docs
@@ -52,7 +65,7 @@ export function img(m: unknown, size: 'thumb' | 'card' | 'large' = 'card') {
   }
 }
 
-export const firstImage = (p: Product, size: 'thumb' | 'card' | 'large' = 'card') => img(p.images?.[0], size)
+export const firstImage = (p: Pick<Product, 'images'>, size: 'thumb' | 'card' | 'large' = 'card') => img(p.images?.[0], size)
 
 export const formatINR = (n: number) =>
   new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(n)

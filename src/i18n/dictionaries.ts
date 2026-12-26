@@ -39,6 +39,7 @@ const en = {
   footerMade: 'Made by hand in {city}, India',
   backToShop: '← Back to the shop', details: 'Details', size: 'Size', finish: 'Finish', related: 'You may also like',
   cartTitle: 'Your cart', cartEmpty: 'Your cart is empty.', remove: 'Remove', total: 'Total', checkoutSoon: 'Online checkout with UPI is coming soon. For now, send your cart to us on WhatsApp and we will confirm the order.', sendWhatsApp: 'Order on WhatsApp',
+  navFilament: 'Filament', filEyebrow: 'For makers', filA: 'The filament ', filEm: 'we print with', filP: 'The same spools we trust in the studio, for your own printer. Dry-packed and shipped across India.', filAll: 'All materials', material: 'Material', colour: 'Colour', diameter: 'Diameter', weight: 'Net weight', nozzleTemp: 'Nozzle', bedTemp: 'Bed', brand: 'Brand', backToFilament: '← All filament', filEmpty: 'No spools here yet. Check back soon, or ask us on WhatsApp.',
   shopAll: 'All pieces', home: 'Home',
 }
 
@@ -83,6 +84,7 @@ const hi: Dict = {
   footerMade: '{city}, भारत में हाथ से बना',
   backToShop: '← दुकान पर वापस', details: 'विवरण', size: 'साइज़', finish: 'फ़िनिश', related: 'ये भी पसंद आ सकते हैं',
   cartTitle: 'आपका कार्ट', cartEmpty: 'आपका कार्ट ख़ाली है।', remove: 'हटाएँ', total: 'कुल', checkoutSoon: 'UPI से ऑनलाइन भुगतान जल्द आ रहा है। अभी अपना कार्ट WhatsApp पर भेजें, हम ऑर्डर पक्का करेंगे।', sendWhatsApp: 'WhatsApp पर ऑर्डर करें',
+  navFilament: 'फ़िलामेंट', filEyebrow: 'मेकर्स के लिए', filA: 'वही फ़िलामेंट ', filEm: 'जिससे हम प्रिंट करते हैं', filP: 'स्टूडियो में जिन स्पूल पर हम भरोसा करते हैं, वही आपके प्रिंटर के लिए। सूखी पैकिंग, पूरे भारत में डिलीवरी।', filAll: 'सभी मटीरियल', material: 'मटीरियल', colour: 'रंग', diameter: 'व्यास', weight: 'कुल वज़न', nozzleTemp: 'नोज़ल', bedTemp: 'बेड', brand: 'ब्रांड', backToFilament: '← सभी फ़िलामेंट', filEmpty: 'अभी यहाँ कोई स्पूल नहीं है। जल्द देखें, या WhatsApp पर पूछें।',
   shopAll: 'सभी पीस', home: 'होम',
 }
 
@@ -125,6 +127,7 @@ const mr: Dict = {
   footerMade: '{city}, भारतात हाताने बनवलेले',
   backToShop: '← दुकानात परत', details: 'तपशील', size: 'आकार', finish: 'फिनिश', related: 'हेही आवडेल',
   cartTitle: 'तुमचं कार्ट', cartEmpty: 'तुमचं कार्ट रिकामं आहे.', remove: 'काढा', total: 'एकूण', checkoutSoon: 'UPI ने ऑनलाइन पेमेंट लवकरच येत आहे. सध्या तुमचं कार्ट WhatsApp वर पाठवा, आम्ही ऑर्डर निश्चित करू.', sendWhatsApp: 'WhatsApp वर ऑर्डर करा',
+  navFilament: 'फिलामेंट', filEyebrow: 'मेकर्ससाठी', filA: 'तेच फिलामेंट ', filEm: 'ज्याने आम्ही प्रिंट करतो', filP: 'स्टुडिओत ज्या स्पूलवर आमचा विश्वास आहे, तेच तुमच्या प्रिंटरसाठी. कोरडी पॅकिंग, संपूर्ण भारतात डिलिव्हरी.', filAll: 'सर्व मटेरियल', material: 'मटेरियल', colour: 'रंग', diameter: 'व्यास', weight: 'निव्वळ वजन', nozzleTemp: 'नोझल', bedTemp: 'बेड', brand: 'ब्रँड', backToFilament: '← सर्व फिलामेंट', filEmpty: 'अजून इथे स्पूल नाहीत. लवकरच पाहा, किंवा WhatsApp वर विचारा.',
   shopAll: 'सर्व पीस', home: 'होम',
 }
 

@@ -29,7 +29,7 @@ export function CartView({ t, locale, whatsapp }: { t: Dict; locale: string; wha
         {items.map((i) => (
           <li key={i.id}>
             <div>
-              <Link href={`/${locale}/shop/${i.slug}`} className="serif fig-title">
+              <Link href={`/${locale}${i.path ?? `/shop/${i.slug}`}`} className="serif fig-title">
                 {i.title}
               </Link>
               {i.note && <div className="small muted">“{i.note}”</div>}

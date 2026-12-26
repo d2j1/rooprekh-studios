@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 
-export type CartItem = { id: string; slug: string; title: string; price: number; qty: number; note?: string }
+export type CartItem = { id: string; slug: string; title: string; price: number; qty: number; note?: string; /** Page path without locale; defaults to /shop/{slug} */ path?: string }
 
 type Ctx = {
   items: CartItem[]

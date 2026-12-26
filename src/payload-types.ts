@@ -68,6 +68,7 @@ export interface Config {
   blocks: {};
   collections: {
     products: Product;
+    filaments: Filament;
     gallery: Gallery;
     commissions: Commission;
     reviews: Review;
@@ -81,6 +82,7 @@ export interface Config {
   collectionsJoins: {};
   collectionsSelect: {
     products: ProductsSelect<false> | ProductsSelect<true>;
+    filaments: FilamentsSelect<false> | FilamentsSelect<true>;
     gallery: GallerySelect<false> | GallerySelect<true>;
     commissions: CommissionsSelect<false> | CommissionsSelect<true>;
     reviews: ReviewsSelect<false> | ReviewsSelect<true>;
@@ -254,6 +256,85 @@ export interface Media {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "filaments".
+ */
+export interface Filament {
+  id: number;
+  /**
+   * e.g. PLA+ Matte Black 1 kg
+   */
+  title: string;
+  /**
+   * Used in the web address, e.g. pla-plus-black-1kg. Lowercase, hyphens only.
+   */
+  slug: string;
+  /**
+   * In rupees, per spool
+   */
+  price: number;
+  /**
+   * Optional crossed-out price
+   */
+  compareAtPrice?: number | null;
+  material: 'pla' | 'pla-plus' | 'silk-pla' | 'petg' | 'abs' | 'asa' | 'tpu';
+  /**
+   * Optional, e.g. eSun
+   */
+  brand?: string | null;
+  /**
+   * e.g. Matte black
+   */
+  colorName: string;
+  /**
+   * Swatch colour, e.g. #1a1a1a
+   */
+  colorHex?: string | null;
+  diameter: '1.75' | '2.85';
+  /**
+   * Net filament weight in grams
+   */
+  weight: number;
+  /**
+   * e.g. 200–220 °C
+   */
+  nozzleTemp?: string | null;
+  /**
+   * e.g. 50–60 °C
+   */
+  bedTemp?: string | null;
+  /**
+   * One or two lines, shown on cards and in Google results.
+   */
+  summary?: string | null;
+  description?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  /**
+   * First image is the main one.
+   */
+  images?: (number | Media)[] | null;
+  inStock?: boolean | null;
+  seo?: {
+    title?: string | null;
+    description?: string | null;
+  };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "gallery".
  */
 export interface Gallery {
@@ -363,6 +444,10 @@ export interface PayloadLockedDocument {
         value: number | Product;
       } | null)
     | ({
+        relationTo: 'filaments';
+        value: number | Filament;
+      } | null)
+    | ({
         relationTo: 'gallery';
         value: number | Gallery;
       } | null)
@@ -444,6 +529,36 @@ export interface ProductsSelect<T extends boolean = true> {
   personalisable?: T;
   leadTimeDays?: T;
   featured?: T;
+  seo?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "filaments_select".
+ */
+export interface FilamentsSelect<T extends boolean = true> {
+  title?: T;
+  slug?: T;
+  price?: T;
+  compareAtPrice?: T;
+  material?: T;
+  brand?: T;
+  colorName?: T;
+  colorHex?: T;
+  diameter?: T;
+  weight?: T;
+  nozzleTemp?: T;
+  bedTemp?: T;
+  summary?: T;
+  description?: T;
+  images?: T;
+  inStock?: T;
   seo?:
     | T
     | {
